@@ -1,0 +1,13 @@
+service:
+  name: mon-service
+  env: development
+
+http:
+  addr: "8080"
+  read_timeout: 15s
+  write_timeout: 30s
+  drain_timeout: 30s
+
+logger:
+  level: debug
+  format: text

@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
+      
+      - name: Run tests
+        run: make test
+      
+      - name: Build binaries
+        run: |
+          GOOS=linux GOARCH=amd64 go build -o bin/frameworkgokit-linux-amd64 ./...
+          GOOS=darwin GOARCH=amd64 go build -o bin/frameworkgokit-darwin-amd64 ./...
+          GOOS=windows GOARCH=amd64 go build -o bin/frameworkgokit-windows-amd64.exe ./...
+      
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: bin/*
+          generate_release_notes: true
